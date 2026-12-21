@@ -1,0 +1,98 @@
+[
+ {
+  "intent": "reset_password",
+  "question": "Can you help me reset my password?"
+ },
+ {
+  "intent": "reset_password",
+  "question": "password reset"
+ },
+ {
+  "intent": "cancel_pro",
+  "question": "Please cancel my Pro plan"
+ },
+ {
+  "intent": "cancel_team",
+  "question": "Cancel the Team plan for our company"
+ },
+ {
+  "intent": "refund_14",
+  "question": "If I cancel in the first 14 days do I get a refund?"
+ },
+ {
+  "intent": "refund_30",
+  "question": "refund after 30 days?"
+ },
+ {
+  "intent": "export_pdf",
+  "question": "export a note as PDF"
+ },
+ {
+  "intent": "export_markdown",
+  "question": "Can I download my notes in Markdown?"
+ },
+ {
+  "intent": "delete_account",
+  "question": "remove my account"
+ },
+ {
+  "intent": "delete_note",
+  "question": "How to delete one note"
+ },
+ {
+  "intent": "enable_2fa",
+  "question": "turn on 2FA"
+ },
+ {
+  "intent": "disable_2fa",
+  "question": "turn off 2FA please"
+ },
+ {
+  "intent": "price_pro",
+  "question": "What does the Pro plan cost?"
+ },
+ {
+  "intent": "price_team",
+  "question": "Team plan pricing?"
+ },
+ {
+  "intent": "data_eu",
+  "question": "Is EU data stored in the EU?"
+ },
+ {
+  "intent": "data_us",
+  "question": "Where do you store data for US customers?"
+ },
+ {
+  "intent": "offline",
+  "question": "Does it work offline?"
+ },
+ {
+  "intent": "share_note",
+  "question": "How can I share this note?"
+ },
+ {
+  "intent": "storage_free",
+  "question": "How much storage on the Free plan?"
+ },
+ {
+  "intent": "storage_pro",
+  "question": "storage limit for Pro"
+ },
+ {
+  "intent": "price_pro",
+  "question": "Pro price per month"
+ },
+ {
+  "intent": "cancel_pro",
+  "question": "How do I stop my Pro subscription?"
+ },
+ {
+  "intent": "export_pdf",
+  "question": "Save my notes to PDF"
+ },
+ {
+  "intent": "data_eu",
+  "question": "Where is EU customer data kept?"
+ }
+]
