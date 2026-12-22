@@ -19,6 +19,13 @@ and it **measures** the trade-off so you pick a threshold with data instead of b
 
 Python standard library only. Runs offline with a simulated model; add `--live` to put Claude behind the cache.
 
+<picture>
+  <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="docs/flow-dark-narrow.svg">
+  <source media="(max-width: 600px)" srcset="docs/flow-light-narrow.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/flow-dark.svg">
+  <img src="docs/flow-light.svg" width="100%" alt="A question is matched to the nearest cached question. A guard compares numbers, plan, region, on or off, and topic. Safe matches return the cached answer; lookalikes are rejected and go to the model instead.">
+</picture>
+
 ---
 
 ## Quick start
@@ -69,6 +76,13 @@ Same run with `--no-guard`: the user who asks how to turn 2FA **off** is told ho
 ```
 
 ### 2. A day of traffic
+
+<picture>
+  <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="docs/results-dark-narrow.svg">
+  <source media="(max-width: 600px)" srcset="docs/results-light-narrow.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/results-dark.svg">
+  <img src="docs/results-light.svg" width="100%" alt="Model calls for 500 requests: strict 53, loose 23, guarded 37. Wrong answers: strict 0, loose 28, guarded 0.">
+</picture>
 
 `python3 replay.py`: 500 requests over 19 questions, popular ones asked more often, each in any of its
 phrasings (including 24 held-out phrasings never used to tune the guard). A *wrong answer* is a cache hit
@@ -148,6 +162,15 @@ don't ("Will my notes open when I'm offline?" vs "offline mode" scores 0.26). A 
 better at that. Pass any `embed(text) -> list[float]` to `SemanticCache(embed=...)` to use one. **The guard and
 the benchmark stay just as necessary**, because even strong embeddings put "within 14 days" and
 "within 30 days" close together.
+
+## Security view
+
+How this project maps to the [OWASP Top 10 for Agentic Applications](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/), including what it does **not** cover.
+
+| Risk | Control in this repo | Proof | Not covered |
+|---|---|---|---|
+| **ASI03 Identity and Privilege Abuse** | Answers are only shared within the same model, system prompt and (optionally) user | `test_namespaces_do_not_share` | You have to pass `user` for personal answers; it isn't automatic |
+| **ASI06 Memory and Context Poisoning** | Refusals and unknown answers are never stored, and entries can expire | `test_savings_and_uncacheable_answers`, `test_ttl_and_lru` | A wrong answer that gets cached is repeated until it expires |
 
 ## Project layout
 
