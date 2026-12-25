@@ -30,6 +30,8 @@ Python standard library only. Runs offline with a simulated model; add `--live` 
 
 ## Quick start
 
+You need Python 3.9 or newer. Nothing to install for the offline mode.
+
 ```bash
 git clone https://github.com/shravan2705/llm-semantic-cache
 cd llm-semantic-cache
@@ -125,6 +127,16 @@ On **held-out** phrasings it needs **0.60**. The 4 false hits at 0.50 all come f
 "How do I **stop** my Pro subscription?": the guard's topic list knows *cancel* but not *stop*, so it could
 not tell this apart from a Pro pricing question. That's the general lesson: **a guard is only as good as its
 vocabulary, so keep a margin above the tuned threshold and re-run the benchmark on real traffic.**
+
+## Use Claude (`--live`)
+
+```bash
+pip install -r requirements.txt     # the anthropic SDK, only needed for --live
+ant auth login                      # or: export ANTHROPIC_API_KEY=...  (ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart)
+python3 ask.py --live "How do I cancel my Pro plan?" "How can I cancel the Pro subscription?"
+```
+
+This calls the Claude API, which is billed to your account.
 
 ## How it works
 
